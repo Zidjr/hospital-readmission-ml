@@ -1,0 +1,23 @@
+# Virtual environment & Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Raw & processed datasets (reproducible via `make data`)
+data/raw/
+data/processed/
+*.zip
+*.csv
+
+# Model binaries (reproducible via `make train`)
+artifacts/*.joblib
+artifacts/*.pkl
+
+# Local environment & OS files
+.env
+.DS_Store
+*.log
