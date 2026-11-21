@@ -1,0 +1,147 @@
+{
+  "cohort": {
+    "raw_rows": 101766,
+    "raw_columns": 50,
+    "dedup_eligible_patients": 69990,
+    "readmission_30d_rate": 0.08979854264894985,
+    "train_patients": 41994,
+    "val_patients": 13998,
+    "test_patients": 13998,
+    "train_val_patient_overlap": 0,
+    "train_test_patient_overlap": 0,
+    "val_test_patient_overlap": 0
+  },
+  "leakage_ablation": {
+    "naive_rows": 99343,
+    "dedup_rows": 69990,
+    "overlapping_patients_in_naive_split": 6798,
+    "overlapping_patients_in_group_split": 0,
+    "overlapping_patients_in_dedup_split": 0,
+    "naive_row_split_roc_auc": 0.6664394002787685,
+    "group_split_same_rows_roc_auc": 0.6587929057040368,
+    "patient_dedup_roc_auc": 0.6423544359108028,
+    "pure_patient_leakage_auc_delta": 0.007646494574731655,
+    "cohort_shift_auc_delta": 0.016438469793234045,
+    "auc_inflation": 0.0240849643679657
+  },
+  "model_comparison_val": [
+    {
+      "model": "xgboost_weighted",
+      "cv_pr_auc_mean": 0.18296918919784205,
+      "cv_pr_auc_std": 0.006744460955059352,
+      "cv_roc_auc_mean": 0.6615307842508271,
+      "cv_roc_auc_std": 0.013733642340664702,
+      "val_pr_auc": 0.1766282467821761,
+      "val_roc_auc": 0.6573022640593573,
+      "val_brier_score": 0.2141778712031241
+    },
+    {
+      "model": "lightgbm",
+      "cv_pr_auc_mean": 0.17728580283138626,
+      "cv_pr_auc_std": 0.005220609409713514,
+      "cv_roc_auc_mean": 0.6589499533368455,
+      "cv_roc_auc_std": 0.01105978012709409,
+      "val_pr_auc": 0.1706884261932356,
+      "val_roc_auc": 0.6540344169191262,
+      "val_brier_score": 0.20268753563662473
+    },
+    {
+      "model": "random_forest",
+      "cv_pr_auc_mean": 0.17778097393952175,
+      "cv_pr_auc_std": 0.006160280572119121,
+      "cv_roc_auc_mean": 0.6610054988217288,
+      "cv_roc_auc_std": 0.009357789845986888,
+      "val_pr_auc": 0.16531537593845952,
+      "val_roc_auc": 0.6516453469237211,
+      "val_brier_score": 0.20469483336078095
+    },
+    {
+      "model": "xgboost_smote",
+      "cv_pr_auc_mean": 0.17483730234513337,
+      "cv_pr_auc_std": 0.005776893520758579,
+      "cv_roc_auc_mean": 0.6511866540513536,
+      "cv_roc_auc_std": 0.011252145333401893,
+      "val_pr_auc": 0.1610015934466784,
+      "val_roc_auc": 0.644079053228457,
+      "val_brier_score": 0.07989473229907548
+    },
+    {
+      "model": "logistic_regression",
+      "cv_pr_auc_mean": 0.1706615612541888,
+      "cv_pr_auc_std": 0.004165568999098578,
+      "cv_roc_auc_mean": 0.6503213055466922,
+      "cv_roc_auc_std": 0.011779681761762684,
+      "val_pr_auc": 0.1606234729745523,
+      "val_roc_auc": 0.646350517940909,
+      "val_brier_score": 0.22999710564110815
+    },
+    {
+      "model": "lace_index",
+      "cv_pr_auc_mean": 0.10924774190179534,
+      "cv_pr_auc_std": 0.0037864176718723254,
+      "cv_roc_auc_mean": 0.5622368122719477,
+      "cv_roc_auc_std": 0.01095109854714402,
+      "val_pr_auc": 0.10482228375140201,
+      "val_roc_auc": 0.5524911995845009,
+      "val_brier_score": 0.1442819888397195
+    }
+  ],
+  "champion_model": "xgboost_weighted",
+  "thresholds": {
+    "cost_optimal_val": 0.09999999999999999,
+    "f1_optimal_val": 0.13577780337352444,
+    "bayes_analytical": 0.08571183680466272
+  },
+  "held_out_test": {
+    "lace_baseline": {
+      "pr_auc": 0.1100136226499927,
+      "roc_auc": 0.5648737527424322,
+      "brier_score": 0.14132747100001228,
+      "log_loss": 0.4562883875317066,
+      "f1": 0.1764962865880297
+    },
+    "champion_raw": {
+      "pr_auc": 0.17435957514854822,
+      "roc_auc": 0.6498358115360823,
+      "brier_score": 0.20977712246241575,
+      "log_loss": 0.6091928769669472,
+      "f1": 0.1648416497278867
+    },
+    "champion_calibrated": {
+      "pr_auc": 0.1760509888896718,
+      "roc_auc": 0.6532420563984611,
+      "brier_score": 0.07904151837767587,
+      "log_loss": 0.28858344338699776,
+      "f1": 0.22875354107648727
+    },
+    "champion_at_f1_threshold": {
+      "pr_auc": 0.1760509888896718,
+      "roc_auc": 0.6532420563984611,
+      "brier_score": 0.07904151837767587,
+      "log_loss": 0.28858344338699776,
+      "f1": 0.23515439429928742
+    },
+    "cms_cost_at_val_threshold": {
+      "tp": 646,
+      "fp": 3745,
+      "tn": 8996,
+      "fn": 611,
+      "n_patients": 13998,
+      "intervention_rate": 0.3136876696670953,
+      "precision": 0.14711910726485994,
+      "recall": 0.5139220365950676,
+      "f1": 0.22875354107648727,
+      "baseline_cost": 19553892.0,
+      "total_cost": 18295539.2,
+      "net_savings": 1258352.8000000007,
+      "savings_per_patient": 89.8951850264324
+    }
+  },
+  "figures": {
+    "pr_roc_curves": "reports/figures/pr_roc_curves.png",
+    "calibration_and_cost_curve": "reports/figures/calibration_and_cost_curve.png",
+    "beeswarm": "reports/figures/shap_beeswarm.png",
+    "importance": "reports/figures/shap_importance.png",
+    "waterfall": "reports/figures/shap_waterfall_high_risk.png"
+  }
+}
